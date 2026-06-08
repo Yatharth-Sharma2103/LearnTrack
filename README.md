@@ -52,6 +52,132 @@ javac -d out src/main/java/com/airtribe/learntrack/**/*.java src/main/java/com/a
 java -cp out com.airtribe.learntrack.Main
 ```
 
+## Class Diagram
+
+```mermaid
+classDiagram
+    Person <|-- Student
+    ConsoleMenu --> StudentService
+    ConsoleMenu --> CourseService
+    ConsoleMenu --> EnrollmentService
+    StudentService --> StudentRepository
+    CourseService --> CourseRepository
+    EnrollmentService --> EnrollmentRepository
+    EnrollmentService --> StudentRepository
+    EnrollmentService --> CourseRepository
+    Course --> CourseStatus
+    Enrollment --> EnrollmentStatus
+
+    class Person {
+        -String id
+        -String firstName
+        -String lastName
+        -String email
+        +getDisplayName() String
+        +toString() String
+    }
+
+    class Student {
+        -int batch
+        -boolean active
+        +Student(id, firstName, lastName, batch)
+        +Student(id, firstName, lastName, email, batch)
+        +isActive() boolean
+        +getDisplayName() String
+        +toString() String
+    }
+
+    class Course {
+        -String id
+        -String courseName
+        -String description
+        -String durationInWeeks
+        -CourseStatus status
+        +isActive() boolean
+        +toString() String
+    }
+
+    class Enrollment {
+        -String id
+        -String studentId
+        -String courseId
+        -LocalDate enrollmentDate
+        -EnrollmentStatus status
+        +toString() String
+    }
+
+    class StudentRepository {
+        -List~Student~ students
+        +addStudent(Student) void
+        +findById(String) Optional~Student~
+        +findAllStudents() List~Student~
+        +updateStudent(Student) boolean
+        +getTotalCount() int
+        +isEmpty() boolean
+    }
+
+    class CourseRepository {
+        -List~Course~ courses
+        +addCourse(Course) void
+        +findById(String) Optional~Course~
+        +findAllCourses() List~Course~
+        +getTotalCount() int
+        +isEmpty() boolean
+    }
+
+    class EnrollmentRepository {
+        -List~Enrollment~ enrollments
+        +addEnrollment(Enrollment) void
+        +findById(String) Optional~Enrollment~
+        +findByStudentId(String) List~Enrollment~
+        +findAll() List~Enrollment~
+        +getTotalCount() int
+        +isEmpty() boolean
+    }
+
+    class StudentService {
+        +addStudent(firstName, lastName, batch) Student
+        +addStudent(firstName, lastName, email, batch) Student
+        +findById(id) Student
+        +findAll() List~Student~
+        +deactivateStudent(id) void
+        +getTotalCount() int
+    }
+
+    class CourseService {
+        +addCourse(name, desc, duration) Course
+        +findById(id) Course
+        +listAll() List~Course~
+        +activateCourse(id) void
+        +deactivateCourse(id) void
+        +getTotalCount() int
+    }
+
+    class EnrollmentService {
+        +enroll(courseId, studentId) Enrollment
+        +listByStudent(studentId) List~Enrollment~
+        +markCompleted(enrollmentId) void
+        +markCancelled(enrollmentId) void
+    }
+
+    class ConsoleMenu {
+        +run() void
+    }
+
+    class CourseStatus {
+        <<enumeration>>
+        ACTIVE
+        INACTIVE
+    }
+
+    class EnrollmentStatus {
+        <<enumeration>>
+        ACTIVE
+        COMPLETED
+        CANCELLED
+    }
+```
+
 ## Key Concepts Demonstrated
 
 - **OOP**: Encapsulation (private fields + public getters/setters), Inheritance (Person -> Student), Polymorphism (getDisplayName override)
